@@ -1,0 +1,102 @@
+---
+import Article from '../../layouts/Article.astro';
+
+const pillars = [
+  { title: 'Il se stabilise', text: 'Une carte de vol du commerce, sous ArduPilot' },
+  { title: 'Il se localise', text: 'Un capteur de flux optique et un télémètre' },
+  { title: 'Il voit', text: 'Une Raspberry Pi et une caméra pour détecter la cible' },
+];
+const steps = [
+  { title: 'Initialisation', text: 'Connexion MAVLink, vérification de la batterie et des capteurs' },
+  { title: 'Armement', text: 'Passage en mode GUIDED, armement des moteurs' },
+  { title: 'Décollage', text: 'Montée à 1 m, hauteur mesurée au télémètre' },
+  { title: 'Recherche', text: "Vol stationnaire en analysant l'image" },
+  { title: 'Suivi', text: "Vitesse proportionnelle à l'écart entre la cible et le centre" },
+  { title: 'Atterrissage', text: "Mode LAND jusqu'au désarmement" },
+];
+---
+<Article
+  title="Drone autonome d'intérieur"
+  description="Un quadricoptère qui vole seul en intérieur, sans GPS, et repère une cible avec sa caméra. Projet en cours, je suis en charge de la programmation."
+  eyebrow="Projet · Drones"
+  status="wip"
+  lead="Un quadricoptère qui vole seul en intérieur, sans GPS, et qui repère une cible avec sa caméra."
+  tags={['ArduPilot', 'Python', 'pymavlink', 'OpenCV', 'Raspberry Pi']}
+>
+  <div class="notice">
+    Projet en cours : cette page sera complétée au fil des mois, avec les photos, le code et les résultats des essais.
+  </div>
+
+  <h2>Le projet</h2>
+  <p>
+    Je travaille en ce moment, au sein d'une équipe de six, sur un drone quadricoptère capable de voler de façon
+    autonome en intérieur. Sans GPS, il doit se stabiliser, se repérer dans la pièce, puis détecter une cible et la
+    suivre.
+  </p>
+  <div class="pillars">
+    {pillars.map((p) => (
+      <div class="pillar">
+        <p class="pillar-title">{p.title}</p>
+        <p class="pillar-text">{p.text}</p>
+      </div>
+    ))}
+  </div>
+
+  <h2>Ma partie : la programmation</h2>
+  <p>Je suis en charge de la programmation, avec deux coéquipiers. Elle se fait sur trois niveaux :</p>
+  <p>
+    <strong>La carte de vol</strong>, où il s'agit surtout de configurer ArduPilot : calibrages, radio, modes de vol,
+    sécurités, et déclaration des capteurs de localisation.
+  </p>
+  <p>
+    <strong>Le pilotage de la mission</strong>, en Python sur la Raspberry Pi : envoyer les ordres au drone par MAVLink
+    (armer, décoller, se déplacer, se poser) et enchaîner les étapes de la mission.
+  </p>
+  <p>
+    <strong>La vision</strong>, avec OpenCV : détecter la cible dans l'image, puis transformer son écart par rapport au
+    centre en consigne de vitesse.
+  </p>
+
+  <h2>Le déroulé de la mission</h2>
+  <ol class="steps">
+    {steps.map((s, i) => (
+      <li>
+        <span class="num" aria-hidden="true">{i + 1}</span>
+        <div>
+          <p class="step-title">{s.title}</p>
+          <p class="step-text">{s.text}</p>
+        </div>
+      </li>
+    ))}
+    <li class="urgent">
+      À tout moment : kill switch, perte radio, batterie faible ou défaut capteur déclenchent l'atterrissage ou l'arrêt
+      des moteurs.
+    </li>
+  </ol>
+
+  <h2>Où on en est</h2>
+  <p>
+    Le projet vient d'être validé, et nous attendons les composants commandés. En attendant, je me documente sur
+    d'autres projets de drones pour préparer la partie programmation.
+  </p>
+  <p>
+    La suite : mettre en place une simulation (SITL) et écrire un premier script, puis assembler le drone et le tester
+    par étapes, d'abord sans hélices, ensuite en vol manuel, et enfin en autonomie avec la vision.
+  </p>
+</Article>
+
+<style>
+  .notice { padding: 18px 22px; border-radius: 16px; border: 1px solid rgba(217, 150, 43, .35); background: rgba(217, 150, 43, .08); font-size: 16px; line-height: 1.7; color: #f0dcb8; }
+  .pillars { display: flex; flex-wrap: wrap; gap: 14px; }
+  .pillar { flex: 1 1 200px; min-width: 0; padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; gap: 6px; }
+  .pillar p { margin: 0 !important; }
+  .pillar-title { font-family: var(--font-title); font-size: 18px !important; color: var(--title); }
+  .pillar-text { font-size: 15px !important; line-height: 1.6 !important; color: #a9bbdd; }
+  .steps { list-style: none; margin: 0; padding: 26px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; gap: 18px; }
+  .steps li { display: flex; gap: 16px; align-items: flex-start; }
+  .steps p { margin: 0 !important; }
+  .num { flex: 0 0 34px; height: 34px; border-radius: 50%; background: rgba(43, 95, 217, .3); color: #dce6fb; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; }
+  .step-title { font-weight: 600; font-size: 16px !important; color: var(--title); }
+  .step-text { font-size: 15px !important; line-height: 1.6 !important; color: #a9bbdd; }
+  .urgent { display: block !important; font-size: 14px; line-height: 1.6; color: var(--muted); }
+</style>

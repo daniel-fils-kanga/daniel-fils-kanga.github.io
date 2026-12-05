@@ -1,0 +1,44 @@
+---
+import Article from '../../layouts/Article.astro';
+---
+<Article
+  title="Robot quadrupède"
+  description="Robot à quatre pattes conçu en équipe : programmation de la marche en C++ et étalonnage des 8 servomoteurs."
+  eyebrow="Projet · Mécatronique"
+  status="done"
+  lead="Faire marcher un robot à quatre pattes, servomoteur par servomoteur."
+  tags={['C++', 'Arduino', 'PCA9685', 'Servomoteurs']}
+  image="/images/quad-robot.webp"
+>
+  <figure>
+    <img src="/images/quad-robot.webp" alt="Le robot quadrupède orange, avec ses servomoteurs et sa carte Arduino" width="885" height="800" />
+    <figcaption>Le robot quadrupède, conçu en équipe de trois</figcaption>
+  </figure>
+
+  <h2>Le projet</h2>
+  <p>
+    En 2e année, j'ai conçu avec mes camarades de classe un robot à quatre pattes, dans le cadre d'un projet de
+    mécatronique. Le robot tient sur 8 servomoteurs, deux par patte, pilotés par une carte PCA9685 reliée à une carte
+    Arduino.
+  </p>
+
+  <h2>Mon rôle</h2>
+  <p>
+    Je m'occupais de la programmation. J'ai écrit en C++ la séquence de mouvements qui fait marcher le robot, en
+    coordonnant les 8 servomoteurs, puis j'ai ajusté la marche au fil des essais pour qu'il avance droit.
+  </p>
+
+  <h2>Le défi principal</h2>
+  <p>
+    Au premier essai, le robot bougeait n'importe comment, alors que mon code était juste. Chaque servomoteur avait en
+    fait sa propre position par défaut, que je n'avais pas prise en compte. J'ai dû recalibrer chaque servo un par un et
+    refaire mes conversions angle-PWM pour que le robot avance enfin.
+  </p>
+  <p><a href="/journal/robot-quadrupede-calibrage/"><strong>Lire l'article complet dans le journal de bord →</strong></a></p>
+
+  <h2>Au-delà du code</h2>
+  <p>
+    Le projet comprenait aussi une partie ingénierie système : diagrammes d'exigences et de cas d'utilisation, analyse
+    des limites du robot, et une soutenance orale.
+  </p>
+</Article>

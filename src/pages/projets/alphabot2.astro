@@ -1,0 +1,63 @@
+---
+import Article from '../../layouts/Article.astro';
+---
+<Article
+  title="Robot AlphaBot2"
+  description="Piloter un robot à distance avec un joystick, par Bluetooth : programmation de la liaison et des commandes moteurs."
+  eyebrow="Projet · Robotique"
+  status="done"
+  lead="Piloter un robot à distance avec un joystick, par Bluetooth."
+  tags={['Arduino Uno', 'C++', 'Bluetooth', 'Joystick']}
+  image="/images/alpha-robot.webp"
+>
+  <div class="photos">
+    <figure>
+      <img src="/images/alpha-robot.webp" alt="Le robot AlphaBot2 vu de dessus, avec son module Bluetooth esclave" width="905" height="1160" />
+      <figcaption>Le robot, avec son module Bluetooth esclave</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/alpha-manette.webp" alt="La manette : joystick relié à une carte Arduino et à un module Bluetooth maître" width="825" height="700" />
+      <figcaption>La manette : joystick, Arduino et module Bluetooth maître</figcaption>
+    </figure>
+  </div>
+
+  <h2>Le projet</h2>
+  <p>
+    L'AlphaBot2 est un petit robot à roues piloté par une carte Arduino Uno. L'objectif de ce projet était de le
+    commander à distance : quand on bouge le joystick, le robot avance, recule ou tourne en temps réel.
+  </p>
+
+  <h2>Comment ça marche</h2>
+  <p>
+    La communication passe par deux modules Bluetooth qui fonctionnent en paire : un module maître côté joystick, qui
+    envoie les commandes, et un module esclave sur le robot, qui les reçoit. J'ai programmé la lecture des positions du
+    joystick, leur envoi par Bluetooth, puis leur traduction en commandes pour les moteurs du robot.
+  </p>
+
+  <h2>La difficulté : un robot qui marchait… une fois sur deux</h2>
+  <p>
+    Pendant les tests, le robot répondait parfois parfaitement, et parfois plus du tout. Le code n'avait pas changé
+    entre deux essais, ce qui rendait le problème difficile à comprendre.
+  </p>
+  <p>
+    En fait, toute la classe travaillait dans la même salle, avec les mêmes modules Bluetooth. Notre module esclave se
+    connectait parfois au maître d'un autre groupe, ou notre maître était déjà appairé à l'esclave de quelqu'un d'autre.
+    Le robot ne recevait donc tout simplement pas nos commandes.
+  </p>
+  <p>Une fois la cause identifiée, il suffisait de vérifier que nos deux modules étaient bien appairés ensemble avant chaque essai.</p>
+
+  <h2>Ce que j'en retiens</h2>
+  <p>
+    Quand un système marche « parfois », le problème ne vient pas toujours du code. Ici, c'était l'environnement :
+    plusieurs appareils identiques dans la même pièce. J'ai appris à regarder au-delà de mon programme et à vérifier la
+    liaison elle-même avant de chercher une erreur ailleurs.
+  </p>
+</Article>
+
+<style>
+  .photos { display: flex; flex-wrap: wrap; gap: 16px; }
+  .photos figure { flex: 1 1 300px; min-width: 0; }
+  .photos :global(img) { height: 380px !important; }
+  .photos figure:nth-child(2) :global(img) { object-position: 40% 30%; }
+  @media (max-width: 640px) { .photos :global(img) { height: 300px !important; } }
+</style>

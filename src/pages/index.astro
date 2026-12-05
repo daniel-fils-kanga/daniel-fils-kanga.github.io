@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Planet from '../components/Planet.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Contact from '../components/Contact.astro';
+import { projects, skills } from '../data/projects';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }).replace(/^./, (c) => c.toUpperCase());
+---
+<Base
+  title="Daniel Fils Kanga · Élève ingénieur aérospatial"
+  description="Portfolio de Daniel Fils Kanga, élève ingénieur en aérospatial à ELISA Aerospace. Projets en robotique, drones et CAO. À la recherche d'un stage New Space de 4 à 6 mois à partir de juin 2027."
+  home
+>
+  <section id="accueil" class="container hero">
+    <div class="hero-text rise">
+      <p class="eyebrow">Aerospace Engineering Student</p>
+      <h1>Daniel Fils Kanga</h1>
+      <p class="intro">Élève ingénieur en 3e année à ELISA Aerospace, spécialisation aérospatiale.</p>
+      <p class="search">À la recherche d'un stage New Space de 4 à 6 mois, à partir de juin 2027</p>
+      <div class="actions">
+        <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+        <a href="/CV_Daniel_Fils_Kanga.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Télécharger mon CV</a>
+        <a href="#contact" class="btn btn-ghost">Me contacter</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <Planet />
+    </div>
+  </section>
+
+  <section id="profil" class="container profil">
+    <div class="avatar" aria-hidden="true">
+      <div class="avatar-ring orbit"><span></span></div>
+      <div class="avatar-core">DK</div>
+    </div>
+    <div class="profil-text">
+      <h2 class="section-title">Profil</h2>
+      <p>
+        Passionné par l'espace et les nouvelles technologies, j'apprends en construisant. Je présente ici mes projets et
+        je partage leur avancement dans mon journal de bord.
+      </p>
+      <ul class="chips" aria-label="Compétences">
+        {skills.map((s) => <li class="chip">{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="projets" class="container block">
+    <div class="block-head">
+      <p class="eyebrow">Missions</p>
+      <h2 class="section-title">Projets</h2>
+    </div>
+    <div class="grid">
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <section id="journal" class="container block">
+    <h2 class="section-title">Journal de bord</h2>
+    {articles.map((a) => (
+      <article class="card entry">
+        <div class="entry-text">
+          <p class="entry-meta">{formatDate(a.data.date)} · {a.data.project}</p>
+          <h3>{a.data.title}</h3>
+          <p class="entry-summary">{a.data.summary}</p>
+        </div>
+        <a href={`/journal/${a.id}/`} class="entry-link">Lire →<span class="sr-only"> : {a.data.title}</span></a>
+      </article>
+    ))}
+  </section>
+
+  <Contact slot="footer" />
+</Base>
+
+<style>
+  .hero { padding-block: 72px 120px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .hero-text { flex: 1.15 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  h1 { font-size: clamp(42px, 5.4vw, 66px); line-height: 1.04; font-weight: 700; }
+  .intro { margin: 0; font-size: 20px; line-height: 1.6; max-width: 540px; color: var(--text-soft); }
+  .search { margin: 0; font-size: 15px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+  .hero-visual { flex: 1 1 420px; min-width: 0; display: flex; justify-content: center; }
+
+  .profil { padding-block: 40px 100px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .avatar { flex: 0 0 220px; height: 220px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .avatar-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(143, 178, 242, .35); }
+  .avatar-ring span { position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #e9f0ff; box-shadow: 0 0 12px 3px rgba(120, 170, 255, .8); }
+  .avatar-core {
+    width: 170px; height: 170px; border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #1d3f8f 0%, #0c1f55 55%, #050d2c 100%);
+    border: 1px solid rgba(143, 178, 242, .4); box-shadow: 0 0 60px rgba(43, 95, 217, .35);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-title); font-size: 56px; font-weight: 700; color: #eef3ff; letter-spacing: 2px;
+  }
+  .profil-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .profil-text p { margin: 0; font-size: 17px; line-height: 1.7; color: var(--text-soft); }
+  ul.chips { list-style: none; margin: 0; padding: 0; }
+
+  .block { padding-block: 40px 100px; display: flex; flex-direction: column; gap: 32px; }
+  .block-head { display: flex; flex-direction: column; gap: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .entry { padding: 28px 30px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+  .entry-text { display: flex; flex-direction: column; gap: 8px; flex: 1 1 400px; min-width: 0; }
+  .entry-meta { margin: 0; font-size: 13px; color: var(--dim); }
+  .entry h3 { font-size: 22px; }
+  .entry-summary { margin: 0; font-size: 15px; line-height: 1.6; color: #a9bbdd; }
+  .entry-link { font-weight: 600; font-size: 15px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 640px) {
+    .hero { padding-block: 32px 72px; gap: 32px; }
+    .intro { font-size: 18px; }
+    .actions .btn { flex: 1 1 100%; }
+    .avatar { flex-basis: 160px; height: 160px; margin-inline: auto; }
+    .avatar-core { width: 124px; height: 124px; font-size: 40px; }
+    .entry { padding: 22px; }
+  }
+</style>
